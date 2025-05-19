@@ -1,0 +1,9 @@
+name: 'dq_inspector'
+version: '1.0.0'
+config-version: 2
+
+profile: dq_inspector  # ✅ Add this line
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+  

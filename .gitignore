@@ -1,0 +1,21 @@
+# Ignore virtual env
+dbt-env/
+
+# dbt build artifacts
+dbt_packages/
+dbt_modules/
+target/
+logs/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+
+# Environment files
+.env
+*.log
+.user.yml
+

@@ -1,0 +1,13 @@
+dq_inspector:
+  outputs:
+    dev:
+      account: ANBLICKSORG-ANBLICKSPARTNER
+      database: cellular_sales
+      password: Dallas@#Anblicks2025
+      role: sysadmin
+      schema: bronze
+      threads: 4
+      type: snowflake
+      user: vinods
+      warehouse: demo_wh
+  target: dev
