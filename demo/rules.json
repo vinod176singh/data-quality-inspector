@@ -1,0 +1,22 @@
+[
+  {
+    "name": "customer_id_unique",
+    "severity": "error",
+    "sql": "SELECT COUNT(*) FROM (SELECT id FROM customers GROUP BY id HAVING COUNT(*) > 1)"
+  },
+  {
+    "name": "email_not_null",
+    "severity": "error",
+    "sql": "SELECT COUNT(*) FROM customers WHERE email IS NULL"
+  },
+  {
+    "name": "balance_non_negative",
+    "severity": "warning",
+    "sql": "SELECT COUNT(*) FROM customers WHERE balance < 0"
+  },
+  {
+    "name": "customer_id_not_null",
+    "severity": "error",
+    "sql": "SELECT COUNT(*) FROM customers WHERE id IS NULL"
+  }
+]
