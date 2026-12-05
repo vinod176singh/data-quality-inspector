@@ -1,4 +1,9 @@
 import unittest
+import tempfile
+import subprocess
+import sys
+import json
+from pathlib import Path
 import duckdb
 from pipeline.ingest import COUNTS, load
 
@@ -29,3 +34,19 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(self.count("SELECT COUNT(*) FROM ecommerce.orders o WHERE NOT EXISTS (SELECT 1 FROM ecommerce.customers c WHERE c.customer_id=o.customer_id)"), 0)
         self.assertEqual(self.count("SELECT COUNT(*) FROM ecommerce.order_items WHERE quantity < 0"), 0)
         self.assertEqual(self.count("SELECT COUNT(DISTINCT customer_id) FROM ecommerce.customers"), 1000)
+
+class FileIntegrationTests(unittest.TestCase):
+    def test_cli_with_matching_catalog_and_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ecommerce.duckdb"
+            for clean in (False, True):
+                args = [sys.executable, "-m", "pipeline.ingest", "--database", str(path)]
+                if clean:
+                    args.append("--clean")
+                result = subprocess.run(args, check=True, capture_output=True, text=True)
+                self.assertEqual(json.loads(result.stdout)["total"], 10000)
+                with duckdb.connect(str(path), read_only=True) as conn:
+                    count = conn.execute("SELECT COUNT(*) FROM ecommerce.ecommerce.customers WHERE email IS NULL").fetchone()[0]
+                    self.assertEqual(count, 0 if clean else 10)
+                    orphan_count = conn.execute("SELECT COUNT(*) FROM ecommerce.ecommerce.orders o WHERE NOT EXISTS (SELECT 1 FROM ecommerce.ecommerce.customers c WHERE c.customer_id=o.customer_id)").fetchone()[0]
+                    self.assertEqual(orphan_count, 0 if clean else 8)

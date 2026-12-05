@@ -2,7 +2,12 @@
 
 A portfolio project exploring metadata-driven data validation. The standalone demonstration uses synthetic customer records and Python's standard library; the existing dbt feature-store code is separate and has not been validated as part of this demo.
 
-## Architecture
+## Project design and learning guide
+
+- [Business problem, target architecture, quality dimensions and e-commerce use case](docs/project-design.md)
+- [v0.2 implementation walkthrough, Python packaging and troubleshooting](docs/v0.2-code-walkthrough.md)
+
+## Current architecture — v0.1 standalone demo
 
 ```mermaid
 flowchart LR
