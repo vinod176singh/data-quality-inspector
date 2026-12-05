@@ -54,7 +54,7 @@ def load(conn, defects=True):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--database", default="artifacts/{schema}.duckdb")
+    parser.add_argument("--database", default="artifacts/ecommerce.duckdb")
     parser.add_argument("--clean", action="store_true", help="Do not inject defects")
     args = parser.parse_args()
     path = Path(args.database)
