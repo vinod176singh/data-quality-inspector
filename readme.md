@@ -35,6 +35,16 @@ The demonstration intentionally includes duplicate IDs, missing emails and a neg
 
 The rule catalog is trusted repository-controlled SQL, not arbitrary user input.
 
+## v0.2 — Synthetic e-commerce ingestion
+
+A separate DuckDB pipeline generates 10,000 deterministic rows across customers, products, orders and order items, with optional intentional defects. See [design and execution instructions](docs/v0.2-ingestion.md).
+
+```bash
+python -m pip install -r requirements-pipeline.txt
+python -m pipeline.ingest
+python -m unittest discover -s tests -v
+```
+
 ## Roadmap
 
 - dbt integration with synthetic seeds and generic tests
