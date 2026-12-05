@@ -19,3 +19,11 @@ __pycache__/
 *.log
 .user.yml
 
+
+# Local development artifacts
+.venv/
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+.env.*
+!.env.example
