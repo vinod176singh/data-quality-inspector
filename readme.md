@@ -1,0 +1,47 @@
+# Data Quality Inspector
+
+A portfolio project exploring metadata-driven data validation. The standalone demonstration uses synthetic customer records and Python's standard library; the existing dbt feature-store code is separate and has not been validated as part of this demo.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Synthetic records] --> B[SQLite database]
+    C[JSON rule catalog] --> D[Python validation engine]
+    B --> D
+    D --> E[JSON quality report]
+    E --> F[Severity-based exit status]
+```
+
+## Run locally
+
+From the repository root, with Python 3 installed:
+
+```bash
+python demo/quality_inspector.py
+python -m unittest discover -s demo -v
+```
+
+The demonstration intentionally includes duplicate IDs, missing emails and a negative balance. Expected rule outcomes are FAIL, FAIL, FAIL, PASS. The demo exits with status 1 because error-severity rules fail; warning-only failures do not trigger a nonzero exit. No external service or credentials are required for this demo.
+
+## Rule catalog
+
+| Rule | Severity | Expected result |
+|---|---|---|
+| Customer ID uniqueness | Error | 1 duplicate ID group |
+| Email completeness | Error | 1 missing email |
+| Non-negative balance | Warning | 1 invalid balance |
+| Customer ID completeness | Error | Pass |
+
+The rule catalog is trusted repository-controlled SQL, not arbitrary user input.
+
+## Roadmap
+
+- dbt integration with synthetic seeds and generic tests
+- Freshness and referential integrity checks
+- Historical quality metrics and reporting
+- CI validation and documented deployment patterns
+
+## Security
+
+Never commit real credentials or client data. Review the existing dbt configuration separately before running it. Use environment variables or a secret manager for cloud access.
