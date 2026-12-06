@@ -7,6 +7,8 @@ A portfolio project exploring metadata-driven data validation. The standalone de
 - [Business problem, target architecture, quality dimensions and e-commerce use case](docs/project-design.md)
 - [v0.2 implementation walkthrough, Python packaging and troubleshooting](docs/v0.2-code-walkthrough.md)
 
+- [v0.3 metadata-driven rule engine design (proposed)](docs/v0.3-rule-engine-design.md)
+
 ## Current architecture — v0.1 standalone demo
 
 ```mermaid
