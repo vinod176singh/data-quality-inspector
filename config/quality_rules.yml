@@ -1,0 +1,49 @@
+version: 1
+rules:
+  - rule_id: customer_email_not_null
+    dimension: completeness
+    rule_type: not_null
+    schema: ecommerce
+    table: customers
+    column: email
+    severity: error
+    max_failures: 0
+    enabled: true
+  - rule_id: customer_id_unique
+    dimension: uniqueness
+    rule_type: unique
+    schema: ecommerce
+    table: customers
+    column: customer_id
+    severity: error
+    max_failures: 0
+    enabled: true
+  - rule_id: quantity_positive
+    dimension: validity
+    rule_type: positive
+    schema: ecommerce
+    table: order_items
+    column: quantity
+    severity: warning
+    max_failures: 0
+    enabled: true
+  - rule_id: order_customer_exists
+    dimension: referential_integrity
+    rule_type: relationship
+    schema: ecommerce
+    table: orders
+    column: customer_id
+    severity: error
+    max_failures: 0
+    enabled: true
+    target_table: customers
+    target_column: customer_id
+  - rule_id: customer_id_not_null
+    dimension: completeness
+    rule_type: not_null
+    schema: ecommerce
+    table: customers
+    column: customer_id
+    severity: error
+    max_failures: 0
+    enabled: true
