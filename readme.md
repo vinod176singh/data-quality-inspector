@@ -1,5 +1,36 @@
 # Data Quality Inspector
 
+[Engineering portfolio](https://github.com/vinod176singh) · **Active flagship project**
+
+## Business problem
+
+Unreliable source data can lead to incorrect analytics, broken pipelines and operational rework. This project explores repeatable, metadata-driven quality checks using a synthetic e-commerce scenario.
+
+## Implementation status
+
+| Component | Status |
+|---|---|
+| Python/SQLite validation demo | Implemented |
+| DuckDB synthetic e-commerce ingestion | Implemented (10,000 rows) |
+| Metadata-driven rule engine v0.3 | Proposed |
+| dbt integration | Planned / validation pending |
+| Historical metrics, Streamlit dashboard, Databricks integration | Planned |
+
+## Target architecture (proposed)
+
+```mermaid
+flowchart TD
+    A[Synthetic e-commerce data] --> B[Python ingestion]
+    B --> C[DuckDB storage]
+    C --> D[dbt transformations and checks]
+    D --> E[Quality metrics and rule results]
+    E --> F[Streamlit reporting]
+    G[GitHub Actions] -.-> D
+    C -.-> H[Databricks integration]
+```
+
+**Technology stack:** Python, SQLite and DuckDB for existing demonstrations; dbt, Streamlit, Databricks and CI/CD for the planned end-to-end system.
+
 A portfolio project exploring metadata-driven data validation. The standalone demonstration uses synthetic customer records and Python's standard library; the existing dbt feature-store code is separate and has not been validated as part of this demo.
 
 ## Project design and learning guide
