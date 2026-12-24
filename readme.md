@@ -12,7 +12,7 @@ Unreliable source data can lead to incorrect analytics, broken pipelines and ope
 |---|---|
 | Python/SQLite validation demo | Implemented |
 | DuckDB synthetic e-commerce ingestion | Implemented (10,000 rows) |
-| Metadata-driven rule engine v0.3 | Proposed |
+| Metadata-driven rule engine v0.3 | Implemented (YAML, DuckDB, JSON report, CLI) |
 | dbt integration | Planned / validation pending |
 | Historical metrics, Streamlit dashboard, Databricks integration | Planned |
 
@@ -38,7 +38,7 @@ A portfolio project exploring metadata-driven data validation. The standalone de
 - [Business problem, target architecture, quality dimensions and e-commerce use case](docs/project-design.md)
 - [v0.2 implementation walkthrough, Python packaging and troubleshooting](docs/v0.2-code-walkthrough.md)
 
-- [v0.3 metadata-driven rule engine design (proposed)](docs/v0.3-rule-engine-design.md)
+- [v0.3 metadata-driven rule engine design](docs/v0.3-rule-engine-design.md)
 
 ## Current architecture — v0.1 standalone demo
 
@@ -82,6 +82,41 @@ python -m pip install -r requirements-pipeline.txt
 python -m pipeline.ingest
 python -m unittest discover -s tests -v
 ```
+
+## v0.3 — Configuration-driven quality CLI
+
+From the repository root after installing the pipeline requirements:
+
+```bash
+# Generate deterministic defective data; use --clean for a passing fixture.
+python -m pipeline.ingest --database artifacts/ecommerce.duckdb
+
+# Run configured checks and print a JSON report.
+python -m pipeline.validate --database artifacts/ecommerce.duckdb --config config/quality_rules.yml
+
+# Optionally save the report to a new file (parent directory must exist).
+python -m pipeline.validate --database artifacts/ecommerce.duckdb --config config/quality_rules.yml --output artifacts/dq-report.json
+```
+
+The CLI opens the existing database read-only, validates the versioned YAML catalog,
+executes enabled rules, and prints a versioned JSON report with individual results,
+outcome counts, UTC generation time, and exit code. An optional report path must be
+new; existing files are never overwritten. The fixture intentionally fails blocking
+rules, so exit status 1 is expected. Generate the clean fixture to verify exit 0.
+
+| Exit status | Meaning |
+|---|---|
+| 0 | All blocking checks pass; warning-only failures and skipped rules are nonblocking |
+| 1 | At least one error-severity quality rule fails |
+| 2 | Rule execution, configuration, database, argument or report output error |
+
+Edit or copy [the YAML catalog](config/quality_rules.yml) to configure rule types,
+columns, thresholds, severity and enabled status without changing Python code.
+The current catalog is restricted to the synthetic ecommerce schema; broader
+source and schema support is future work. Configuration/database access errors
+before rule execution are printed to stderr rather than generating a rule report.
+
+Run regression tests with `python -m unittest discover -s tests -v`.
 
 ## Roadmap
 
